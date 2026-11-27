@@ -1,0 +1,32 @@
+use std::cli;
+use vendor::parcel_claim::parcel_claim;
+
+fn main() {
+    let mut state = parcel_claim_start();
+    state = parcel_claim_step(state, "missing", 5.0);
+    println!(parcel_claim_command(state));
+    state = parcel_claim_step(state, "lost", 5.0);
+    println!(parcel_claim_command(state));
+    state = parcel_claim_step(state, "delivered", 5.0);
+    println!(parcel_claim_command(state));
+    state = parcel_claim_step(state, "settle", 5.0);
+    println!(parcel_claim_command(state));
+    println!(len(parcel_claim_step([], "bad", 0.0)));
+    println!(parcel_claim_command(parcel_claim_step(parcel_claim_start(), "unrecognized", 0.0)));
+    println!(len(parcel_claim_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "missing");
+    events = args_push(events, "lost");
+    events = args_push(events, "delivered");
+    println!(parcel_claim_command(parcel_claim_replay(events, [5, 5, 5])));
+    let branch_0 = parcel_claim_step([0, 0, 0], "missing", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && parcel_claim_command(branch_0) == "trace_parcel");
+    let branch_1 = parcel_claim_step([1, 0, 0], "delivered", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && parcel_claim_command(branch_1) == "cancel_claim");
+    let branch_2 = parcel_claim_step([1, 0, 0], "lost", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && parcel_claim_command(branch_2) == "authorize_claim");
+    let branch_3 = parcel_claim_step([3, 0, 0], "delivered", 0.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && parcel_claim_command(branch_3) == "cancel_claim");
+    let branch_4 = parcel_claim_step([3, 0, 0], "settle", 0.0);
+    println!(at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && parcel_claim_command(branch_4) == "record_compensation");
+}

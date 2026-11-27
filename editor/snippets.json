@@ -1,0 +1,27 @@
+{
+  "parcel_claim_start": {
+    "prefix": "parcel_claim_start",
+    "body": "parcel_claim_start()",
+    "description": "Parcel Claim \u00b7 Hold a lost-parcel claim during carrier investigation and cancel compensation when delivery wins the race."
+  },
+  "parcel_claim_step": {
+    "prefix": "parcel_claim_step",
+    "body": "parcel_claim_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Parcel Claim \u00b7 Hold a lost-parcel claim during carrier investigation and cancel compensation when delivery wins the race."
+  },
+  "parcel_claim_command": {
+    "prefix": "parcel_claim_command",
+    "body": "parcel_claim_command(${1:snapshot})",
+    "description": "Parcel Claim \u00b7 Hold a lost-parcel claim during carrier investigation and cancel compensation when delivery wins the race."
+  },
+  "parcel_claim_replay": {
+    "prefix": "parcel_claim_replay",
+    "body": "parcel_claim_replay(${1:events}, ${2:values})",
+    "description": "Parcel Claim \u00b7 Hold a lost-parcel claim during carrier investigation and cancel compensation when delivery wins the race."
+  },
+  "Import parcel_claim": {
+    "prefix": "use_parcel_claim",
+    "body": "use vendor::parcel_claim::parcel_claim;",
+    "description": "Import the installed Parcel Claim module"
+  }
+}

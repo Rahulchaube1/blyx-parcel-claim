@@ -1,0 +1,40 @@
+# Parcel Claim
+
+Hold a lost-parcel claim during carrier investigation and cancel compensation when delivery wins the race.
+
+Commerce and fulfillment · framework · 0.1.1
+
+## Drive the workflow
+
+Start with `parcel_claim_start()`. For each event call `parcel_claim_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `parcel_claim_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
+
+The snapshot contains phase ID, saved quantity and last command ID. Event values are whole numbers from zero through one billion. In the table, **x** is the event value and **r** is the saved quantity. Rules match in listed order. To validate a whole history without running effects use `parcel_claim_replay(events, values)`. It returns the final snapshot or an empty vector on rejection.
+
+| Current phase | Event | Guard | Next phase | Command | New quantity |
+|---|---|---|---|---|---|
+| idle | missing | x>0 | investigating | trace_parcel | x |
+| investigating | delivered | x=r | closed | cancel_claim | r |
+| investigating | lost | x=r | payable | authorize_claim | r |
+| payable | delivered | x=r | closed | cancel_claim | r |
+| payable | settle | x=r | closed | record_compensation | r |
+
+Phase IDs in order from zero: idle, investigating, closed, payable.
+
+## Replay your own events
+
+After installing the demo, run the following from its directory. Supply alternating event names and integer values. The command prints each requested action and exits with status 1 at the first rejected transition, or 2 for malformed arguments.
+
+```sh
+blyxc native-run main.blyx -- missing 5 lost 5 delivered 5
+```
+
+## Try the published project
+
+```sh
+nest demo parcel_claim@0.1.1
+blyxc native-run parcel_claim-demo/main.blyx
+```
+
+Install with `nest add parcel_claim@0.1.1` and import `vendor::parcel_claim::parcel_claim`.
+
+Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
