@@ -8,6 +8,9 @@ Commerce and fulfillment · framework · 0.1.2
 
 Framework bird: Mandarin duck male.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-parcel-claim](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-parcel-claim.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-parcel-claim)
+
 ## Drive the workflow
 
 Start with `parcel_claim_start()`. For each event call `parcel_claim_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `parcel_claim_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
