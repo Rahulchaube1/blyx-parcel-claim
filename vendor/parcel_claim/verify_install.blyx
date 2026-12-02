@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = parcel_claim_verify_install();
+    if failed != 0 {
+        stderr_line("parcel_claim: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(parcel_claim_check_name(failed));
+        process_exit(1);
+    }
+    println!("parcel_claim: installation checks passed");
+}
