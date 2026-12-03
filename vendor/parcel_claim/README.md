@@ -57,3 +57,10 @@ To call the 13 checks from your own Blyx test program, import `vendor::parcel_cl
 The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
 
 <!-- /blyx-installation-check -->
+
+<!-- blyx-batch-api -->
+## Resume a partially accepted event batch
+
+Import `vendor::parcel_claim::batch`. Pass the current state, an event list and a parallel numeric vector to `parcel_claim_replay_chunk(state, events, values)`. The receipt is `[status, accepted, phase, saved, prior_action]`. Status 0 means every event was accepted. Status 1 identifies the first rejected event at the zero-based index `accepted`. Call `parcel_claim_resume(receipt)` to recover the last accepted checkpoint, correct the failed event and submit the remaining input. Unequal input lengths return `[2, 0]`. Invalid starting states return `[3, 0]`.
+
+Run `blyxc native-run vendor/parcel_claim/batch_example.blyx` from an extracted Nest package. It accepts the `missing` event, stops at an unknown event and resumes from the checkpoint through `delivered`. The final command is `cancel_claim`.

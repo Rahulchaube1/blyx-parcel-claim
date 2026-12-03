@@ -1,0 +1,13 @@
+use std::cli;
+use parcel_claim;
+use batch;
+
+fn main() {
+    let first = parcel_claim_replay_chunk(parcel_claim_start(), args_push(args_push(args_new(), "missing"), "unrecognized"), [5.0, 0]);
+    let checkpoint = parcel_claim_resume(first);
+    let tail = parcel_claim_replay_chunk(checkpoint, args_push(args_push(args_new(), "lost"), "delivered"), [5.0, 5.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(parcel_claim_command(checkpoint));
+    println!(parcel_claim_command(parcel_claim_resume(tail)));
+}
