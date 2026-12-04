@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use parcel_claim;
+
+fn main() {
+    let initial = parcel_claim_cursor();
+    let first = parcel_claim_replay_window(initial, 0, args_push(args_new(), "missing"), [5.0]);
+    let remaining = args_push(args_push(args_push(args_new(), "missing"), "lost"), "delivered");
+    let values = [5.0, 5.0, 5.0];
+    let finished = parcel_claim_replay_window(first, 0, remaining, values);
+    let repeated = parcel_claim_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(parcel_claim_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
